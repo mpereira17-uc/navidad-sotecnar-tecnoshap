@@ -561,6 +561,25 @@ main{position:relative}
 .gorn i.k{position:absolute;width:12px;height:8px;margin:-4px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6e6b8,#9c7a32);box-shadow:0 1px 2px #0006}
 @media(prefers-reduced-motion:reduce){.garl canvas,.gorn i.o{animation:none!important}}
 @media(min-width:701px){#portada{padding-top:170px}}
+
+/* v12: apertura física de la carta */
+#intro{background:none}
+#intro .ibg{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 100%,#0e4d4f,#06292d 60%,#031a1d)}
+#intro.gone{display:none}
+.env .flsh{position:absolute;left:-2%;right:-2%;top:0;height:66%;z-index:2;pointer-events:none;background:linear-gradient(#021a1a99,#021a1a00);clip-path:polygon(0 0,100% 0,50% 100%);filter:blur(5px);opacity:0;transform-origin:50% 0}
+.seal::after{content:"";position:absolute;left:44%;top:6%;width:12%;height:88%;z-index:2;pointer-events:none;opacity:0;background:#4a3208;clip-path:polygon(40% 0,62% 0,48% 22%,70% 40%,44% 58%,64% 78%,50% 100%,34% 100%,48% 78%,26% 58%,52% 40%,30% 22%)}
+.seal.crack::after{animation:crk .45s ease-out both}
+@keyframes crk{0%{opacity:0;transform:scaleY(.3)}35%{opacity:.85;transform:none}100%{opacity:0}}
+.fly{position:fixed;z-index:60;margin:0;padding:0;pointer-events:none;transform-origin:50% 50%;will-change:left,top,width,height,transform;overflow:hidden}
+.fly .fc{position:absolute;left:50%;top:50%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fly .fc img{height:auto;mix-blend-mode:multiply}
+.fly .fc b{font:400 clamp(26px,7vw,38px)/1.3 "Great Vibes",cursive;color:var(--emer);padding:0 .2em;white-space:nowrap}
+.fly .fcc{position:absolute;left:50%;top:0;translate:-50% 0;box-sizing:border-box;pointer-events:none}
+.fly .fcc .shine{display:none}
+.fly .crease{position:absolute;left:4%;right:4%;height:6px;margin-top:-3px;background:linear-gradient(#0000,#7a6a4a22 45%,#ffffffaa 55%,#0000);pointer-events:none}
+body.pre #portada .paper{visibility:hidden}
+body.pre #portada .paper,body.landed #portada .paper{animation:none!important;opacity:1!important;transform:none!important}
+.quick .rv,.quick .write{animation-delay:calc(var(--d,0s) * .35)!important}
 </style>
 </head>
 <body class="locked">
@@ -571,6 +590,7 @@ main{position:relative}
 
 <!-- ======= SOBRE ======= -->
 <section id="intro" aria-label="Abrir invitación">
+  <div class="ibg" aria-hidden="true"></div>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="envw">
     <p class="k">SOTECNAR · TECNOSHAP S.A.S.</p>
@@ -579,6 +599,7 @@ main{position:relative}
       <div class="back"></div>
       <div class="letter"><img src="logo.webp" alt="" width="800" height="798"><b>Navidad 2026</b></div>
       <div class="front"></div>
+      <i class="flsh" aria-hidden="true"></i>
       <div class="flap"></div>
       <div class="seal" aria-hidden="true"><span></span><span></span></div>
     </div>
@@ -944,8 +965,52 @@ aud.addEventListener('play',()=>{orb.classList.add('on');lbl()});aud.addEventLis
 orb.addEventListener('click',()=>{aud.paused?aud.play().catch(()=>{}):aud.pause()});
 
 /* ---- abrir el sobre ---- */
-$('#open').addEventListener('click',e=>{e.currentTarget.disabled=true;aud.play().catch(()=>{});$('#env').classList.add('open');
-  setTimeout(()=>{$('#intro').classList.add('gone');document.body.classList.remove('locked');orb.classList.remove('hidden');watch();onScroll();lightTop()},reduce?0:2300)});
+let opening=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms)),done=a=>a.finished.catch(()=>{});
+const readyCover=()=>{const B=document.body;B.classList.add('landed');B.classList.remove('pre');const w=$('#portada .wrap');w.classList.add('quick','in');
+  $('#intro').classList.add('gone');B.classList.remove('locked');orb.classList.remove('hidden');watch();onScroll();lightTop();if(typeof ribBuild==='function')ribBuild()};
+$('#open').addEventListener('click',async e=>{if(opening)return;opening=true;const btn=e.currentTarget;btn.disabled=true;aud.play().catch(()=>{});
+  if(reduce){readyCover();return}
+  scrollTo(0,0);document.body.classList.add('pre');
+  const env=$('#env'),envw=$('.envw'),flap=$('#env .flap'),letter=$('#env .letter'),seal=$('#env .seal'),halves=$$('#env .seal span'),flsh=$('#env .flsh'),fade=[$('#intro .ibg'),$('#intro .aurora')],paper=$('#portada .paper');
+  const EZ='cubic-bezier(.45,0,.2,1)',F={fill:'forwards'};
+  /* 1. botón que se hunde y sello que se agrieta y se separa */
+  btn.animate([{transform:'none',filter:'brightness(1)'},{transform:'translateY(3px) scale(.97)',filter:'brightness(.92)',offset:.35},{transform:'none',filter:'brightness(1)'}],{duration:360,easing:'ease-out'});
+  seal.classList.add('crack');await wait(110);
+  halves[0].animate([{transform:'none',opacity:1},{transform:'translate(-16%,3%) rotate(-9deg)',opacity:1,offset:.3},{transform:'translate(-70%,85%) rotate(-40deg)',opacity:0}],{duration:950,easing:'cubic-bezier(.3,0,.6,1)',...F});
+  halves[1].animate([{transform:'none',opacity:1},{transform:'translate(16%,3%) rotate(9deg)',opacity:1,offset:.3},{transform:'translate(70%,85%) rotate(40deg)',opacity:0}],{duration:950,easing:'cubic-bezier(.3,0,.6,1)',...F});
+  await wait(150);
+  /* 2. la solapa se levanta sobre su pliegue; su sombra recorre el sobre y el sobre cede */
+  env.animate([{transform:'none'},{transform:'translateY(2px) scaleY(.986)',offset:.45},{transform:'none'}],{duration:720,easing:'ease-in-out'});
+  flsh.animate([{opacity:.55,transform:'scaleY(1)'},{opacity:.3,transform:'scaleY(.55)',offset:.5},{opacity:0,transform:'scaleY(.12)'}],{duration:700,easing:EZ,...F});
+  flap.animate([{transform:'rotateX(0deg)',zIndex:3},{transform:'rotateX(89deg)',zIndex:3,offset:.5},{transform:'rotateX(91deg)',zIndex:0,offset:.51},{transform:'rotateX(180deg)',zIndex:0}],{duration:700,easing:EZ,...F});
+  await wait(430);
+  /* 3. la hoja sale casi por completo, entre el bolsillo y la solapa, con sombra creciente */
+  const la=letter.animate([{transform:'none',boxShadow:'0 2px 8px #0003'},{transform:'translateY(-76%) rotate(-1.2deg)',boxShadow:'0 22px 34px #02161866'}],{duration:640,easing:'cubic-bezier(.3,.1,.2,1)',...F});
+  await done(la);
+  /* 4. capa temporal: la hoja se despliega y viaja a la posición real de la portada */
+  const r0=letter.getBoundingClientRect(),w0=letter.offsetWidth,h0=letter.offsetHeight,l0=r0.left+r0.width/2-w0/2,t0=r0.top+r0.height/2-h0/2,T=paper.getBoundingClientRect(),hU=w0*T.height/T.width;
+  const fly=document.createElement('div');fly.className='paper fly hero';fly.setAttribute('aria-hidden','true');
+  const im=letter.querySelector('img');fly.innerHTML=`<div class="fc"><img src="logo.webp" alt="" style="width:${im.offsetWidth}px"><b>Navidad 2026</b></div><i class="crease" style="top:${h0}px"></i>`;
+  Object.assign(fly.style,{left:l0+'px',top:t0+'px',width:w0+'px',height:h0+'px',transform:'rotate(-1.2deg)',boxShadow:'0 22px 34px #02161866'});
+  const cs=getComputedStyle(paper),cc=document.createElement('div');cc.className='fcc';Object.assign(cc.style,{width:T.width+'px',height:T.height+'px',padding:cs.padding,opacity:0});
+  [...paper.children].forEach(ch=>cc.appendChild(ch.cloneNode(true)));fly.appendChild(cc);
+  document.body.appendChild(fly);letter.style.visibility='hidden';
+  const px=v=>v.toFixed(1)+'px';
+  const fa=fly.animate([{left:px(l0),top:px(t0),width:px(w0),height:px(h0),transform:'rotate(-1.2deg)',boxShadow:'0 22px 34px #02161866'},
+    {left:px(l0),top:px(t0-8),width:px(w0),height:px(hU),transform:'rotate(-.5deg)',boxShadow:'0 30px 44px #02161855',offset:.34},
+    {left:px(T.left),top:px(T.top),width:px(T.width),height:px(T.height),transform:'none',boxShadow:'0 1px 0 #ece3cd,0 2px 0 #e2d7bd,0 3px 0 #d7caa9,0 22px 44px #02161845,0 3px 8px #0002'}],{duration:950,easing:'cubic-bezier(.55,0,.25,1)',...F});
+  fly.querySelector('.fc').animate([{opacity:1},{opacity:0}],{duration:320,easing:'ease-in',...F});
+  cc.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:950,easing:'linear',...F});
+  fly.querySelector('.crease').animate([{opacity:0,top:px(h0)},{opacity:1,top:px(h0),offset:.25},{opacity:.6,top:px(h0),offset:.34},{opacity:0,top:px(T.height*h0/hU)}],{duration:950,easing:EZ,...F});
+  envw.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(40px) scale(.9)'}],{duration:800,delay:120,easing:EZ,...F});
+  fade.forEach(el=>el.animate([{opacity:1},{opacity:0}],{duration:900,delay:150,easing:'ease-in-out',...F}));
+  await done(fa);
+  /* 5. relevo: la portada real aparece debajo de la hoja y solo entonces se retira la hoja */
+  readyCover();
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  await done(fly.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',...F}));
+  fly.remove();window.__t2=performance.now()});
 }
 </script>
 </body>
