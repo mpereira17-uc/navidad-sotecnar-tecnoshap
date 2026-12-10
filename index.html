@@ -328,6 +328,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
       <div class="top"><h2>Hotel Seaflower</h2></div>
       <div class="fold">
         <div class="row"><span><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sábado 19 de diciembre</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15 p. m.</span></div>
+        <p class="small" style="margin-bottom:.2em"><b>Sol Caribe Seaflower</b> · <span style="white-space:nowrap">Av. Las Américas #1b-36</span>, San Andrés Isla</p>
         <p class="small">Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.</p>
         <a class="btn" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>CÓMO LLEGAR</a>
       </div>
@@ -374,7 +375,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const R=(a,b)=>a+Math.random()*(b-a);
 const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EVENT={title:'Almuerzo navideño Sotecnar y Tecnoshap S.A.S.',place:'Hotel Seaflower',start:'20261219T171500Z',end:'20261219T200000Z'};
+const EVENT={title:'Almuerzo navideño Sotecnar y Tecnoshap S.A.S.',place:'Hotel Sol Caribe Seaflower, Av. Las Américas #1b-36, San Andrés Isla',start:'20261219T171500Z',end:'20261219T200000Z'};
 
 /* ---- datos del pino (generados junto con las imágenes) ---- */
 const PINO={"lights":[[44.37,20.95],[48.12,22.84],[51.88,23.1],[55.63,21.16],[40.17,30.72],[45.09,32.85],[50.0,33.18],[54.91,32.49],[59.83,31.23],[35.88,40.9],[41.53,42.6],[47.18,42.56],[52.82,42.78],[58.47,42.08],[64.12,40.43],[31.56,50.57],[37.71,51.9],[43.85,52.35],[50.0,52.69],[56.15,52.6],[62.29,52.14],[68.44,50.9],[27.23,60.28],[33.74,61.37],[40.24,62.05],[46.75,62.78],[53.25,62.53],[59.76,61.78],[66.26,61.16],[72.77,59.91],[22.9,69.91],[29.67,71.07],[36.45,71.59],[43.22,72.51],[50.0,72.6],[56.78,71.98],[63.55,71.46],[70.33,70.85],[77.1,69.95],[18.57,79.37],[25.56,80.39],[32.54,81.58],[39.52,82.48],[46.51,82.16],[53.49,82.63],[60.48,81.76],[67.46,82.06],[74.44,80.98],[81.43,79.63]],"paths":["M450 1100V170","M450 265H422L399 251","M450 288H441L433 274","M450 291H459L467 277","M450 268H478L501 254","M450 383H401L362 369","M450 408H426L406 394","M450 412H450L450 398","M450 404H474L494 390","M450 389H499L538 375","M450 505H380L323 491","M450 525H408L374 511","M450 525H436L425 511","M450 527H464L475 513","M450 519H492L526 505","M450 499H520L577 485","M450 621H359L284 607","M450 637H389L339 623","M450 642H420L395 628","M450 646H450L450 632","M450 645H480L505 631","M450 640H511L561 626","M450 625H541L616 611","M450 737H337L245 723","M450 750H370L304 736","M450 759H402L362 745","M450 767H434L421 753","M450 764H466L479 750","M450 755H498L538 741","M450 748H530L596 734","M450 733H563L655 719","M450 853H316L206 839","M450 867H349L267 853","M450 873H383L328 859","M450 884H416L389 870","M450 885H450L450 871","M450 878H484L511 864","M450 872H517L572 858","M450 864H551L633 850","M450 853H584L694 839","M450 966H294L167 952","M450 979H329L230 965","M450 993H364L293 979","M450 1004H398L356 990","M450 1000H433L419 986","M450 1006H467L481 992","M450 995H502L544 981","M450 999H536L607 985","M450 986H571L670 972","M450 970H606L733 956"],"star":[50.0,11.67]};
@@ -416,11 +417,11 @@ const tick=()=>{const s=Math.max(0,Math.floor((target-new Date())/1000));
 timer=setInterval(tick,1000);tick();
 
 /* ---- enlaces: calendario, mapa y WhatsApp ---- */
-const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sotecnar//Invitacion//ES','BEGIN:VEVENT','UID:almuerzo-navideno-2026@sotecnar','DTSTAMP:20261210T120000Z',`DTSTART:${EVENT.start}`,`DTEND:${EVENT.end}`,`SUMMARY:${EVENT.title}`,`LOCATION:${EVENT.place}`,'DESCRIPTION:Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Almuerzo navideño','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sotecnar//Invitacion//ES','BEGIN:VEVENT','UID:almuerzo-navideno-2026@sotecnar','DTSTAMP:20261210T120000Z',`DTSTART:${EVENT.start}`,`DTEND:${EVENT.end}`,`SUMMARY:${EVENT.title}`,`LOCATION:${EVENT.place.replace(/,/g,'\\,')}`,'DESCRIPTION:Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Almuerzo navideño','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
 $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates='+EVENT.start+'/'+EVENT.end+'&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.');
 $('#save').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='almuerzo-navideno.ics';document.body.appendChild(a);a.click();a.remove()}catch(err){location.href=$('#gcal').href}});
-$('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Hotel Seaflower');
+$('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Hotel Sol Caribe Seaflower, Av. Las Américas #1b-36, San Andrés, San Andrés y Providencia');
 $('#wa').href='https://wa.me/?text='+encodeURIComponent('¡Hola! Confirmo mi asistencia al almuerzo navideño de Sotecnar y Tecnoshap S.A.S. el sábado 19 de diciembre a las 12:15 p. m. en el Hotel Seaflower. Mi nombre es: ');
 $('#top').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 
