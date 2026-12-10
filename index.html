@@ -1010,7 +1010,7 @@ $('#open').addEventListener('click',async e=>{if(opening)return;opening=true;con
   readyCover();
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   await done(fly.animate([{opacity:1},{opacity:0}],{duration:220,easing:'ease-out',...F}));
-  fly.remove();window.__t2=performance.now()});
+  fly.remove()});
 }
 </script>
 </body>
