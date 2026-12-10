@@ -109,7 +109,7 @@ section{position:relative;overflow:clip}
 @keyframes swing1{0%{transform:rotate(14deg)}25%{transform:rotate(-9deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
 
 /* ---------- mensaje: circuito que se vuelve pino ---------- */
-#mensaje{height:250svh;background:linear-gradient(#031a1d,#06292d 12%,#06292d 88%,#0b3d40);overflow:visible}
+#mensaje{height:200svh;background:linear-gradient(#031a1d,#06292d 12%,#06292d 88%,#0b3d40);overflow:visible}
 .stick{position:sticky;top:0;height:100svh;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;padding:70px 20px 26px;gap:14px;overflow:hidden}
 .stage{position:relative;height:100%;max-height:640px;aspect-ratio:900/1200;max-width:100%}
 .stage>*{position:absolute;inset:0;width:100%;height:100%}
@@ -371,6 +371,93 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
 @keyframes idle{50%{transform:rotate(1.6deg)}}
 @media(prefers-reduced-motion:reduce){.bok{transform:none!important}[data-depth]{translate:none!important}.pino{-webkit-mask:none;mask:none}.mesa{transform:none;opacity:1}.ribbon path{stroke-dashoffset:0}}
 
+
+/* ================= v6: composición y ritmo ================= */
+/* guirnalda superior unida a la tira lateral */
+.topg{position:absolute;left:0;top:0;width:100%;height:220px;z-index:4;pointer-events:none;overflow:visible}
+.bulb .gl{fill:#4c615f;stroke:#ffffff2e;stroke-width:1;transition:fill .6s}
+.bulb .h{opacity:0;transition:opacity .9s}
+.bulb.on .gl{fill:var(--c)}
+.bulb.on .h{opacity:.5}
+.bulb.on .gl{animation:calm 5s ease-in-out var(--dl,0s) infinite}
+@keyframes calm{50%{opacity:.82}}
+.rama{animation:bsway 8s ease-in-out infinite;transform-origin:0 0}
+.rama.r{transform-origin:100% 0;animation-delay:-3s}
+.rama.mid{width:clamp(150px,24vw,300px);top:-14px;opacity:.95}
+.rama.back{filter:brightness(.55) blur(1.6px) drop-shadow(0 8px 10px #0005);z-index:2}
+@keyframes bsway{50%{rotate:.8deg}}
+.pina{position:absolute;width:clamp(22px,3.4vw,40px);z-index:4;pointer-events:none;filter:drop-shadow(0 6px 6px #0005)}
+/* tira lateral: casquillo, vidrio y halo */
+.string{left:4px;width:24px}
+.string .b .gl{fill:#4c615f;stroke:#ffffff26;stroke-width:.8;transition:fill .5s}
+.string .b .h{opacity:0;transition:opacity .6s}
+.string .b.on .gl{fill:var(--c)}
+.string .b.on .h{opacity:.55}
+.string .b.on,.string .b{filter:none}
+@media(max-width:600px){.string{left:0;width:14px}}
+/* mesa que se monta con el desplazamiento */
+#fecha{padding-bottom:10vh}
+.setm{position:relative;z-index:3;width:min(100% - 24px,1000px);margin:0 auto;aspect-ratio:2000/900}
+.setm .fr{position:absolute;left:0;top:0;width:100%;aspect-ratio:2000/900}
+.setm .ly{position:absolute;height:auto;max-width:none;will-change:transform,opacity;opacity:0}
+.setm .gl2{position:absolute;width:2.4%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#fff,transparent);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);opacity:0}
+.setm .gl2.go{animation:glintx2 1.2s ease-out both}
+@keyframes glintx2{0%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+@media(max-width:700px){.setm{width:100%;aspect-ratio:1440/780;overflow:hidden;margin-top:40px}.setm .fr{width:138.89%;left:-19.44%;top:-15.38%}.setm .gl2{width:5%}}
+/* luz del árbol que alcanza el calendario */
+#fecha::before{content:"";position:absolute;left:50%;top:0;width:min(900px,120vw);height:60vh;translate:-50% -30%;background:radial-gradient(closest-side,#ffd98a40,#ffd98a10 60%,transparent);pointer-events:none;z-index:1}
+#fecha{background:linear-gradient(#0b3d40 0,#3f8783 7%,#b9dcd9 16%,#eef7f7 28%,#f6fbfb 60%,#e4f2f1 100%)}
+#lugar{background:linear-gradient(#e4f2f1 0,#d6ecec 12%,#4f9e8a 34%,#0f5a46 50%,#0f5a46 100%)}
+.sea2{position:absolute;left:0;right:0;top:0;height:40%;pointer-events:none;z-index:1}
+.sea2 i{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#33c9c188,transparent);animation:glint 8s ease-in-out infinite;opacity:0}
+/* hoja del calendario con reverso, curva y sombra */
+.cal .pages{perspective:1100px}
+.cal .leaf{background:none!important;box-shadow:none!important;transform-style:preserve-3d;backface-visibility:visible}
+.leaf .face{position:absolute;inset:0;border-radius:0 0 16px 16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.leaf .f{background:url(papel.webp) 0 0/260px,#fffefb;box-shadow:0 1px 0 #e9e1cf}
+.leaf .f::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#0b3d4030,transparent 60%);opacity:0}
+.leaf .b{transform:rotateX(180deg);background:url(papel.webp) 0 0/260px,linear-gradient(#efe7d6,#e2d6bd);box-shadow:inset 0 -10px 20px #0000000f}
+.leaf .b .num{opacity:.07;transform:scaleX(-1)}
+.leaf .lift{position:absolute;right:0;bottom:0;width:0;height:0;border-radius:0 0 16px 0;background:linear-gradient(135deg,transparent 50%,#e8dcc0 50%,#fffaf0 66%,#d6c8a4);box-shadow:-3px -3px 8px #0002}
+.fall{position:absolute;left:0;right:0;top:56px;bottom:0;border-radius:0 0 16px 16px;background:linear-gradient(#0b3d4040,#0b3d4012 55%,transparent);opacity:0;transform-origin:top;pointer-events:none;z-index:1}
+.in .cal .leaf{animation:leaf6 1.6s cubic-bezier(.45,0,.25,1) .7s forwards}
+.in .leaf .lift{animation:lift6 1.6s ease-out .7s forwards}
+.in .leaf .f::after{animation:shade6 1.6s ease-in .7s forwards}
+.in .cal .fall{animation:fall6 1.6s ease-out .7s forwards}
+.in .cal .rings i{animation:ring6 .5s ease-out 2.25s}
+@keyframes leaf6{0%{transform:none}18%{transform:rotateX(-7deg)}55%{transform:rotateX(-96deg) skewX(-3deg) scaleY(.96)}92%{transform:rotateX(-176deg);opacity:1}100%{transform:rotateX(-180deg);opacity:0}}
+@keyframes lift6{0%{width:0;height:0}18%{width:46px;height:46px}40%{width:30px;height:30px}60%,100%{width:0;height:0}}
+@keyframes shade6{0%{opacity:0}50%{opacity:1}100%{opacity:1}}
+@keyframes fall6{0%{opacity:0;transform:none}25%{opacity:1}100%{opacity:0;transform:scaleY(0)}}
+@keyframes ring6{40%{transform:translateY(-2px) rotate(-3deg)}}
+/* hotel */
+.addr{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px;margin:2px 0;border-top:1px solid #c8a24f55;border-bottom:1px solid #c8a24f55;width:100%}
+.addr b{font:700 17px "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--emer)}
+.addr span{font:600 15px Montserrat;color:var(--ink)}
+.addr span+span{font-weight:500;color:var(--mut);font-size:14px}
+/* mesa final apoyada */
+.mesa{margin-bottom:46px}
+.mesa::before{content:"";position:absolute;left:3%;right:3%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,#000a,transparent);filter:blur(6px);z-index:-1}
+.garland{left:2%!important;right:2%!important;top:69%!important;height:17%!important;z-index:auto!important}
+/* sobre apoyado */
+.envw .surf{position:absolute;left:50%;width:min(110vw,640px);height:120px;translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#ffffff14,#ffffff06 60%,transparent);pointer-events:none}
+.env::after{content:"";position:absolute;left:6%;right:6%;bottom:-7%;height:12%;border-radius:50%;background:radial-gradient(closest-side,#000b,transparent);filter:blur(4px);z-index:-1;transition:transform .9s,opacity .9s}
+.open.env::after{transform:scaleX(1.08);opacity:.75}
+.org{font:600 clamp(14px,3.6vw,17px)/1.3 "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--emer);margin-top:6px}
+.org i{font-style:normal;color:var(--gold);padding:0 .3em}
+/* aviso */
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:60;padding:12px 20px;border-radius:999px;background:#0b3d40;color:#f0dca6;font:600 14px Montserrat;box-shadow:0 10px 24px #0006,inset 0 0 0 1px #f0dca655;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .35s;pointer-events:none}
+.toast.show{opacity:1;transform:none}
+/* gesto de dedo en pantallas táctiles */
+.hint .finger{display:none;flex:none;width:28px;height:40px;color:#13918d}
+.hint .finger svg{width:100%;height:100%;animation:swipe 1.6s ease-in-out infinite}
+@keyframes swipe{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@media(hover:none),(max-width:700px){.hint .mouse{display:none}.hint .finger{display:block}}
+/* fondo: luces más pequeñas y centro despejado */
+.bok.near{height:calc(100% + 1400px);background-size:700px 1400px;opacity:calc(var(--bo,.85) * .38)}
+.bok{-webkit-mask:radial-gradient(ellipse 38% 46% at 50% 48%,#0005 0,#000 100%);mask:radial-gradient(ellipse 38% 46% at 50% 48%,#0005 0,#000 100%)}
+@media(prefers-reduced-motion:reduce){.setm .ly{opacity:1!important;transform:none!important}.leaf{display:none}.bulb .gl{fill:var(--c)}}
+
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.table .it,.pin{opacity:1!important}.write{clip-path:none!important}.cal .leaf{display:none}.loc .fold{transform:none}}
 </style>
 </head>
@@ -385,6 +472,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="envw">
     <p class="k">SOTECNAR · TECNOSHAP S.A.S.</p>
+    <span class="surf" aria-hidden="true" style="top:calc(50% + 40px)"></span>
     <div class="env" id="env">
       <div class="back"></div>
       <div class="letter"><img src="logo.webp" alt="" width="800" height="798"><b>Navidad 2026</b></div>
@@ -405,8 +493,16 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
 <section id="portada" class="hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="stars" data-stars aria-hidden="true"></div>
+  <img class="rama l back" src="rama.webp" alt="" aria-hidden="true" style="left:-20px;top:-40px;width:clamp(200px,38vw,420px)">
+  <img class="rama r back" src="rama.webp" alt="" aria-hidden="true" style="right:-20px;top:-46px;width:clamp(200px,38vw,420px)">
+  <img class="rama l mid" src="rama.webp" alt="" aria-hidden="true" style="left:22%;transform:rotate(4deg)">
+  <img class="rama r mid" src="rama.webp" alt="" aria-hidden="true" style="right:22%;transform:scaleX(-1) rotate(5deg)">
+  <svg class="topg" id="topg" aria-hidden="true"></svg>
   <img class="rama l" src="rama.webp" alt="" aria-hidden="true" data-depth="-.12">
   <img class="rama r" src="rama.webp" alt="" aria-hidden="true" data-depth="-.18">
+  <img class="pina" src="pina.webp" alt="" aria-hidden="true" style="left:clamp(120px,22vw,300px);top:clamp(40px,6vw,70px);rotate:-12deg">
+  <img class="pina" src="pina.webp" alt="" aria-hidden="true" style="right:clamp(110px,20vw,280px);top:clamp(36px,5vw,64px);rotate:14deg">
+  <div class="sph" style="left:50%;margin-left:-15px" data-sph="1,34,30"></div>
   <div class="fg" style="left:-50px;bottom:-30px;width:clamp(150px,26vw,300px);transform-origin:0 100%" data-depth=".22"><img src="rama.webp" alt="" style="transform:rotate(-150deg)"></div>
   <div class="wrap">
     <div class="paper rv" style="--fx:zoom;--d:.2s;--du:1s"><i class="shine" aria-hidden="true"></i>
@@ -414,6 +510,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
       <p class="kick" style="color:var(--teal);margin-top:6px">TE INVITAMOS A NUESTRO</p>
       <h1 class="script write" style="--d:1.1s;color:var(--emer)">Almuerzo</h1>
       <p class="serif rv" style="--d:2.2s;color:var(--night)">NAVIDEÑO</p>
+      <p class="org rv" style="--d:2.5s">SOTECNAR<i>·</i>TECNOSHAP S.A.S.</p>
     </div>
     <a class="btn rv" href="#mensaje" style="--d:1.6s" id="ver">VER DETALLES<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
   </div>
@@ -440,7 +537,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
         <p class="inv">Empleados de Sotecnar y Tecnoshap S.A.S.</p>
       </div>
     </div>
-    <div class="hint" role="note"><div class="pill"><span class="mouse" aria-hidden="true"></span><span><b>SIGUE BAJANDO</b>Desliza hacia abajo y mira<br>cómo se enciende el árbol</span></div><div class="chev" aria-hidden="true"><svg width="26" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><svg width="26" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
+    <div class="hint" role="note"><div class="pill"><span class="mouse" aria-hidden="true"></span><span class="finger" aria-hidden="true"><svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20V7.5a2 2 0 0 1 4 0V16l5.2 1.1a2.6 2.6 0 0 1 2 3L19 27a4 4 0 0 1-4 3.3h-3.6a4 4 0 0 1-3.3-1.7l-3.7-5.3a1.9 1.9 0 0 1 2.9-2.4L9 22"/><path d="M11 1v3M7.5 2.5l1.2 1.6M14.5 2.5l-1.2 1.6" stroke="#c8a24f"/></svg></span><span><b>SIGUE BAJANDO</b>Desliza hacia abajo y mira<br>cómo se enciende el árbol</span></div><div class="chev" aria-hidden="true"><svg width="26" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><svg width="26" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
   </div>
 </section>
 
@@ -448,7 +545,6 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
 <section id="fecha" aria-label="Fecha y hora">
   <div class="sph idle" style="left:8%" data-sph="0,90,40"></div>
   <div class="sph" style="right:10%" data-sph="1,150,30"></div>
-  <img class="peek" src="puesto.webp" alt="" aria-hidden="true" style="left:50%;bottom:4vh;width:clamp(200px,34vw,330px);margin-left:calc(clamp(200px,34vw,330px) / -2)">
   <img class="shade" src="rama.webp" alt="" aria-hidden="true" style="right:-80px;top:16%;width:clamp(260px,40vw,520px);transform:rotate(30deg)" data-depth="-.05">
   <svg class="ribbon rv" style="left:0;top:22%;width:100%;height:60%" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-20 40C180 80 230 240 120 330S80 560 300 590"/></svg>
   <div class="wrap">
@@ -460,24 +556,25 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
         <div class="head">DICIEMBRE</div>
         <div class="num">19</div>
         <div class="wd">SÁBADO · 2026</div>
-        <div class="leaf"><div class="num">18</div><div class="wd">VIERNES</div></div>
+        <i class="fall"></i><div class="leaf"><div class="face f"><div class="num">18</div><div class="wd">VIERNES</div><i class="lift"></i></div><div class="face b"><div class="num">18</div></div></div>
       </div>
     </div></div>
     <div class="chips">
-      <span class="chip rv" style="--d:2s"><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15 p. m.</span>
-      <span class="chip rv" style="--d:2.15s"><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg>Almuerzo navideño</span>
+      <span class="chip rv" style="--d:2.35s"><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15 p. m.</span>
+      <span class="chip rv" style="--d:2.5s"><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg>Almuerzo navideño</span>
     </div>
-    <button class="btn rv" style="--d:2.4s" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>GUARDAR FECHA</button>
-    <p class="small rv" style="--d:2.5s">Se guarda de 12:15 p. m. a 3:00 p. m. · <a id="gcal" target="_blank" rel="noopener" style="white-space:nowrap">o en Google Calendar</a></p>
+    <button class="btn rv" style="--d:2.65s" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>GUARDAR FECHA</button>
+    <p class="small rv" style="--d:2.8s">Se guarda de 12:15 p. m. a 3:00 p. m. · <a id="gcal" target="_blank" rel="noopener" style="white-space:nowrap">o en Google Calendar</a></p>
   </div>
+  <div class="setm" id="setm" role="img" aria-label="Mesa navideña que se va preparando: mantel, platos, cubiertos, servilletas, copas y velas"><div class="fr"><img class="ly" src="m-mantel.webp" alt="" data-s="0" data-e="0.16" data-dx="0" data-dy="14" style="left:0.0%;top:27.222%;width:100.0%"><img class="ly" src="m-camino.webp" alt="" data-s="0.1" data-e="0.24" data-dx="0" data-dy="10" style="left:40.5%;top:26.889%;width:19.0%"><img class="ly" src="m-platoL.webp" alt="" data-s="0.24" data-e="0.38" data-dx="-70" data-dy="6" style="left:19.9%;top:46.333%;width:18.15%"><img class="ly" src="m-platoR.webp" alt="" data-s="0.34" data-e="0.48" data-dx="70" data-dy="6" style="left:62.4%;top:46.333%;width:18.15%"><img class="ly" src="m-cubiertosL.webp" alt="" data-s="0.46" data-e="0.58" data-dx="0" data-dy="-14" style="left:18.0%;top:47.778%;width:21.85%"><img class="ly" src="m-cubiertosR.webp" alt="" data-s="0.5" data-e="0.6" data-dx="0" data-dy="-14" style="left:60.55%;top:47.778%;width:21.75%"><img class="ly" src="m-servilletaL.webp" alt="" data-s="0.56" data-e="0.68" data-dx="0" data-dy="-70" style="left:25.0%;top:44.778%;width:7.95%"><img class="ly" src="m-servilletaR.webp" alt="" data-s="0.6" data-e="0.7" data-dx="0" data-dy="-70" style="left:67.45%;top:44.778%;width:8.0%"><img class="ly" src="m-copaL.webp" alt="" data-s="0.66" data-e="0.78" data-dx="0" data-dy="-16" style="left:33.85%;top:26.667%;width:7.05%"><img class="ly" src="m-copaR.webp" alt="" data-s="0.7" data-e="0.8" data-dx="0" data-dy="-16" style="left:76.35%;top:26.667%;width:7.0%"><img class="ly" src="m-centro.webp" alt="" data-s="0.76" data-e="0.9" data-dx="0" data-dy="12" style="left:41.45%;top:9.222%;width:18.05%"><img class="ly" src="m-luz.webp" alt="" data-s="0.88" data-e="1" data-dx="0" data-dy="0" style="left:11.05%;top:27.222%;width:77.9%"><img class="ly" src="m-llamas.webp" alt="" data-s="0.9" data-e="1" data-dx="0" data-dy="0" style="left:34.95%;top:14.667%;width:30.15%"><i class="gl2" id="gl2" style="left:79.85%;top:28.17%"></i></div></div>
 </section>
 
 <!-- ======= LUGAR ======= -->
 <section id="lugar" aria-label="Lugar">
   <div class="sph" style="left:12%" data-sph="3,60,34"></div>
-  <img class="peek" src="copas.webp" alt="" aria-hidden="true" style="right:4%;bottom:30vh;width:clamp(90px,16vw,170px)" data-depth=".08">
   <img class="shade" src="rama.webp" alt="" aria-hidden="true" style="left:-90px;top:-4%;width:clamp(240px,36vw,480px);transform:rotate(-20deg)" data-depth="-.05">
   <svg class="ribbon rv" style="right:0;top:6%;width:100%;height:40%" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1020 20C820 60 760 160 880 230S940 380 700 400"/></svg>
+  <div class="sea2" aria-hidden="true"><i style="left:8%;top:30%;width:140px"></i><i style="left:70%;top:18%;width:110px;animation-delay:-3s"></i><i style="left:40%;top:62%;width:90px;animation-delay:-5.4s"></i></div>
   <div class="sea" aria-hidden="true"><i style="left:12%;bottom:30%;width:120px"></i><i style="left:62%;bottom:22%;width:160px;animation-delay:-2.5s"></i><i style="left:35%;bottom:12%;width:90px;animation-delay:-4.6s"></i><i style="left:80%;bottom:40%;width:80px;animation-delay:-1.2s"></i></div>
   <div class="waves" aria-hidden="true">
     <svg viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50Q75 20 150 50T300 50T450 50T600 50T750 50T900 50T1050 50T1200 50V100H0Z" fill="#33c9c1"/></svg>
@@ -491,7 +588,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
       <div class="top"><p class="kick">HOTEL</p><h2>Sol Caribe Seaflower</h2></div>
       <div class="fold">
         <div class="row"><span><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Sábado 19 de diciembre</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#13918d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>12:15 p. m.</span></div>
-        <p class="small" style="margin-bottom:.2em"><b>Sol Caribe Seaflower</b> · <span style="white-space:nowrap">Av. Las Américas #1b-36</span>, San Andrés Isla</p>
+        <p class="addr"><b>DIRECCIÓN</b><span>Av. Las Américas #1b-36</span><span>San Andrés Isla</span></p>
         <p class="small">Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.</p>
         <a class="btn" id="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>CÓMO LLEGAR</a>
       </div>
@@ -540,6 +637,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
   <symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path id="arm" d="M12 12V2M12 5l-2.4-2M12 5l2.4-2M12 8.5l-3-2.5M12 8.5l3-2.5"/><use href="#arm" transform="rotate(60 12 12)"/><use href="#arm" transform="rotate(120 12 12)"/><use href="#arm" transform="rotate(180 12 12)"/><use href="#arm" transform="rotate(240 12 12)"/><use href="#arm" transform="rotate(300 12 12)"/></g></symbol>
 </defs></svg>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <audio id="aud" src="musica-navidad.mp3" loop preload="auto"></audio>
 
 <script>
@@ -591,8 +689,9 @@ timer=setInterval(tick,1000);tick();
 /* ---- enlaces: calendario, mapa y WhatsApp ---- */
 const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sotecnar//Invitacion//ES','BEGIN:VEVENT','UID:almuerzo-navideno-2026@sotecnar','DTSTAMP:20261210T120000Z',`DTSTART:${EVENT.start}`,`DTEND:${EVENT.end}`,`SUMMARY:${EVENT.title}`,`LOCATION:${EVENT.place.replace(/,/g,'\\,')}`,'DESCRIPTION:Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.','BEGIN:VALARM','TRIGGER:-PT2H','ACTION:DISPLAY','DESCRIPTION:Almuerzo navideño','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
 $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EVENT.title)+'&dates='+EVENT.start+'/'+EVENT.end+'&location='+encodeURIComponent(EVENT.place)+'&details='+encodeURIComponent('Almuerzo navideño para los empleados de Sotecnar y Tecnoshap S.A.S.');
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)};
 $('#save').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='almuerzo-navideno.ics';document.body.appendChild(a);a.click();a.remove()}catch(err){location.href=$('#gcal').href}});
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='almuerzo-navideno.ics';document.body.appendChild(a);a.click();a.remove();toast('Calendario descargado')}catch(err){location.href=$('#gcal').href}});
 $('#map').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Hotel Sol Caribe Seaflower, Av. Las Américas #1b-36, San Andrés, San Andrés y Providencia');
 const WA='573164983129';
 $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('¡Hola! Confirmo mi asistencia al almuerzo navideño de Sotecnar y Tecnoshap S.A.S. el sábado 19 de diciembre a las 12:15 p. m. en el Hotel Sol Caribe Seaflower. 🎄 ¡Allá nos vemos!')}`;
@@ -619,19 +718,40 @@ const watch=()=>[$('#portada .wrap'),$('#fecha'),$('#lugar'),$('#cierre'),$('#me
 const SN=22,SC=['#ffe08a','#5ff0e4','#fff3cf','#7fe0d8','#d9b764'];
 const drawString=()=>{const s=$('#string'),h=s.clientHeight,w=s.clientWidth;let d=`M${w/2} 0`;for(let i=1;i<=SN;i++){const y=i/SN*h;d+=` Q${i%2?w:0} ${y-h/SN/2} ${w/2} ${y}`}
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  s.innerHTML=`<path d="${d}" fill="none" stroke="#2c4a46" stroke-width="1.5"/>`+Array.from({length:SN},(_,i)=>{const y=(i+.5)/SN*h,x=w/2+(i%2?1:-1)*w*.18;return `<ellipse class="b" style="--c:${SC[i%5]}" cx="${x.toFixed(1)}" cy="${(y+5).toFixed(1)}" rx="${(w*.2).toFixed(1)}" ry="${(w*.28).toFixed(1)}"/>`}).join('')};
+  s.innerHTML=`<defs><filter id="sbl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="${(w*.35).toFixed(1)}"/></filter></defs><path d="${d}" fill="none" stroke="#2c4a46" stroke-width="1.5"/>`+Array.from({length:SN},(_,i)=>{const y=(i+.5)/SN*h,x=w/2+(i%2?1:-1)*w*.18,rx=w*.19,ry=w*.27;
+   return `<g class="b" style="--c:${SC[i%5]}"><circle class="h" cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="${(w*.9).toFixed(1)}" fill="${SC[i%5]}" filter="url(#sbl)"/><rect x="${(x-rx*.55).toFixed(1)}" y="${(y-ry*.55).toFixed(1)}" width="${(rx*1.1).toFixed(1)}" height="${(ry*.55).toFixed(1)}" rx="1" fill="#b9944a"/><ellipse class="gl" cx="${x.toFixed(1)}" cy="${(y+ry*.55).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}"/><ellipse cx="${(x-rx*.35).toFixed(1)}" cy="${(y+ry*.25).toFixed(1)}" rx="${(rx*.22).toFixed(1)}" ry="${(ry*.3).toFixed(1)}" fill="#fff" opacity=".55"/></g>`}).join('')};
 drawString();addEventListener('resize',()=>{drawString();onScroll()});
+
+/* ---- guirnalda superior: cable que continúa la tira lateral ---- */
+const drawTop=()=>{const sv=$('#topg'),W2=sv.clientWidth,H2=sv.clientHeight,sag=Math.min(150,innerHeight*.15);
+  const sx=innerWidth<=600?7:16,sy=70;
+  const d=`M${sx} ${sy} C ${sx+40} ${sy-50}, ${W2*.12} ${-10}, ${W2*.22} ${sag*.55} S ${W2*.4} ${sag*.75}, ${W2*.5} ${sag*.45} S ${W2*.68} ${sag*.2}, ${W2*.78} ${sag*.6} S ${W2*.95} ${sag*.3}, ${W2+10} ${-10}`;
+  sv.setAttribute('viewBox',`0 0 ${W2} ${H2}`);
+  sv.innerHTML=`<defs><filter id="tbl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a24"/><stop offset=".5" stop-color="#f6e6b8"/><stop offset="1" stop-color="#9c7a32"/></linearGradient></defs><path id="tpath" d="${d}" fill="none" stroke="#24403d" stroke-width="2"/>`;
+  const pth=$('#tpath'),len=pth.getTotalLength(),n=Math.round(Math.max(12,Math.min(26,W2/60)));let g='';
+  for(let i=1;i<n;i++){const t=i/n,pt=pth.getPointAtLength(t*len),c=SC[i%5],dl=Math.abs(t-.5);
+    g+=`<g class="bulb" data-t="${dl.toFixed(3)}" style="--c:${c};--dl:${(-i*.7).toFixed(1)}s" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${((i%2?1:-1)*8).toFixed(0)})"><circle class="h" cy="14" r="16" fill="${c}" filter="url(#tbl)"/><rect x="-4" y="0" width="8" height="7" rx="1.5" fill="url(#cap)"/><ellipse class="gl" cy="15" rx="6" ry="9"/><ellipse cx="-2.2" cy="12" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`}
+  sv.insertAdjacentHTML('beforeend',g)};
+drawTop();addEventListener('resize',drawTop);
+const lightTop=()=>{$$('#topg .bulb').sort((a,b)=>a.dataset.t-b.dataset.t).forEach((b,i)=>setTimeout(()=>b.classList.add('on'),reduce?0:300+i*110))};
+
+/* ---- mesa que se monta bajo el calendario ---- */
+const setm=$('#setm'),lys=$$('#setm .ly').map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,dx:+el.dataset.dx,dy:+el.dataset.dy}));let glDone=false;
+const ease=u=>1-Math.pow(1-u,3);
+function setTable(vh){const r=setm.getBoundingClientRect();const t=reduce?1:cl((vh*1.12-r.bottom)/(vh*.32));
+  for(const l of lys){const u=ease(cl((t-l.s)/(l.e-l.s)));l.el.style.opacity=u.toFixed(3);l.el.style.transform=u>=1?'none':`translate(${(l.dx*(1-u)).toFixed(2)}%,${(l.dy*(1-u)).toFixed(2)}%)`}
+  if(t>.8&&!glDone){glDone=true;$('#gl2').classList.add('go')}}
 
 /* ---- desplazamiento: pino y hilo de luces ---- */
 const stick=$('#stick'),sec=$('#mensaje'),cel=$('#cel'),mesa=$('#mesa'),root=document.documentElement,bokF=$('#bokF'),bokN=$('#bokN');let celDone=false;
 const deps=$$('[data-depth]').map(el=>{el._d=parseFloat(el.dataset.depth);return el});
 function onScroll(){const r=sec.getBoundingClientRect(),vh=innerHeight;
   const p=reduce?1:cl(-r.top/(r.height-vh));
-  const c=cl(p/.2),rv=cl((p-.18)/.32),L=cl((p-.42)/.25),o=cl((p-.58)/.14),s=cl((p-.7)/.12),k=cl((p-.76)/.12);
+  const c=cl(p/.18),rv=cl((p-.14)/.3),L=cl((p-.36)/.28),o=cl((p-.5)/.15),k=cl((p-.46)/.16),s=cl((p-.72)/.14);
   const fr=$('#fecha').getBoundingClientRect(),dim=reduce?0:cl(1-fr.top/vh);
   stick.style.cssText=`--p:${p};--c:${c};--rv:${rv};--o:${o};--s:${s};--k:${k};--L:${L};filter:brightness(${(1-dim*.45).toFixed(3)})`;
   const y=scrollY;dY+=y-lastY;lastY=y;
-  if(!reduce){bokF.style.transform=`translate3d(0,${-(y*.06%1800)}px,0)`;bokN.style.transform=`translate3d(0,${-(y*.16%2700)}px,0)`;
+  if(!reduce){bokF.style.transform=`translate3d(0,${-(y*.06%1800)}px,0)`;bokN.style.transform=`translate3d(0,${-(y*.16%1400)}px,0)`;
     for(const el of deps){const r2=el.parentElement.getBoundingClientRect();if(r2.bottom<-200||r2.top>vh+200)continue;el.style.translate=`0 ${((r2.top+r2.height/2-vh/2)*el._d).toFixed(1)}px`}}
   const mid=vh/2,inL=[$('#fecha'),$('#lugar')].some(e=>{const q=e.getBoundingClientRect();return q.top<mid&&q.bottom>mid+vh*.15});
   root.style.setProperty('--bo',inL?.3:.85);root.style.setProperty('--vo',inL?.35:1);
@@ -640,17 +760,19 @@ function onScroll(){const r=sec.getBoundingClientRect(),vh=innerHeight;
   const on=Math.round(L*order.length);order.forEach((idx,j)=>bulbs[idx].classList.toggle('on',j<on));
   if(k>.4&&!celDone){celDone=true;cel.classList.add('in')}
   const tot=document.documentElement.scrollHeight-vh,g=tot>0?scrollY/tot:0;
-  $$('#string .b').forEach((b,i)=>b.classList.toggle('on',i<Math.ceil(g*SN)));$('.string').style.setProperty('--g',g.toFixed(3))}
+  $$('#string .b').forEach((b,i)=>b.classList.toggle('on',i<Math.max(3,Math.ceil(g*SN))));
+  setTable(vh);$('.string').style.setProperty('--g',g.toFixed(3))}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
 
 /* ---- música ---- */
 const aud=$('#aud'),orb=$('#orb');aud.volume=.75;
-aud.addEventListener('play',()=>orb.classList.add('on'));aud.addEventListener('pause',()=>orb.classList.remove('on'));
+const lbl=()=>orb.setAttribute('aria-label',aud.paused?'Reproducir música':'Pausar música');
+aud.addEventListener('play',()=>{orb.classList.add('on');lbl()});aud.addEventListener('pause',()=>{orb.classList.remove('on');lbl()});lbl();
 orb.addEventListener('click',()=>{aud.paused?aud.play().catch(()=>{}):aud.pause()});
 
 /* ---- abrir el sobre ---- */
 $('#open').addEventListener('click',e=>{e.currentTarget.disabled=true;aud.play().catch(()=>{});$('#env').classList.add('open');
-  setTimeout(()=>{$('#intro').classList.add('gone');document.body.classList.remove('locked');orb.classList.remove('hidden');watch();onScroll()},reduce?0:2300)});
+  setTimeout(()=>{$('#intro').classList.add('gone');document.body.classList.remove('locked');orb.classList.remove('hidden');watch();onScroll();lightTop()},reduce?0:2300)});
 }
 </script>
 </body>
