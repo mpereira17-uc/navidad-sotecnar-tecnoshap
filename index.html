@@ -462,7 +462,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
 /* ================= v7: ritmo ================= */
 .aft{opacity:0}
 .aft.in{animation:up .8s cubic-bezier(.2,.75,.2,1) var(--d,0s) both}
-.setw{position:relative;height:calc(100svh + 900px)}
+.setw{position:relative;height:calc(100svh + 1500px);margin-bottom:-18svh}
 .setw .sk{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
 .setm::before{content:"";position:absolute;left:-6%;right:-6%;top:58%;bottom:-14%;border-radius:50%;background:radial-gradient(closest-side,#0b3d4033,#0b3d4010 60%,transparent);z-index:-1}
 #fecha{padding-bottom:0}
@@ -479,6 +479,24 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
 @media(prefers-reduced-motion:reduce){.aft{opacity:1}.setw{height:auto}.setw .sk{position:static;height:auto}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.table .it,.pin{opacity:1!important}.write{clip-path:none!important}.cal .leaf{display:none}.loc .fold{transform:none}}
+
+/* v8 */
+.setm .sh{left:4%;width:92%;top:86%;height:11%;border-radius:50%;background:radial-gradient(closest-side,#0b3d4066,#0b3d4022 55%,transparent);filter:blur(10px)}
+.setm::before{filter:blur(18px)}
+.mesa>picture{display:block;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mesa::before{left:6%;right:6%;bottom:-3%;height:12%;background:radial-gradient(closest-side,#000b,#0005 55%,transparent);filter:blur(14px)}
+#lugar{padding-top:6vh;padding-bottom:6vh}
+.waves{height:16vh}
+#cierre{padding-top:4vh}
+.mesa{margin-top:28px}
+@media(min-width:701px){
+  .mesa{width:min(100%,960px)}
+  .mesa>picture{overflow:hidden;aspect-ratio:1/.6165;-webkit-mask:radial-gradient(ellipse 56% 70% at 50% 52%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 56% 70% at 50% 52%,#000 62%,transparent 100%)}
+  .mesa>picture img{width:145%;margin-left:-22.5%;margin-top:-3.6%}
+  .mesa .fl,.mesa .gl{left:var(--dx3,var(--x));top:var(--dy3,var(--y))}
+  .garland{top:67.2%!important}
+}
+@media(prefers-reduced-motion:reduce){.setw{margin-bottom:0}}
 </style>
 </head>
 <body class="locked">
@@ -587,7 +605,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
     <p class="small aft" style="--d:.45s">Se guarda de 12:15 p. m. a 3:00 p. m. · <a id="gcal" target="_blank" rel="noopener" style="white-space:nowrap">o en Google Calendar</a></p>
   </div>
   <div class="setw" id="setw"><div class="sk">
-  <div class="setm" id="setm" role="img" aria-label="Mesa navideña que se va preparando: mantel, platos, cubiertos, servilletas, copas y velas"><div class="fr"><img class="ly" src="m-mantel.webp" alt="" data-s="0" data-e="0.16" data-dx="0" data-dy="14" style="left:0.0%;top:27.0%;width:100.0%"><img class="ly" src="m-camino.webp" alt="" data-s="0.1" data-e="0.24" data-dx="0" data-dy="10" style="left:40.5%;top:26.889%;width:19.0%"><img class="ly" src="m-platoL.webp" alt="" data-s="0.24" data-e="0.38" data-dx="-70" data-dy="6" style="left:19.9%;top:46.333%;width:18.15%"><img class="ly" src="m-platoR.webp" alt="" data-s="0.34" data-e="0.48" data-dx="70" data-dy="6" style="left:62.4%;top:46.333%;width:18.15%"><img class="ly" src="m-cubiertosL.webp" alt="" data-s="0.46" data-e="0.58" data-dx="0" data-dy="-14" style="left:18.0%;top:47.778%;width:21.85%"><img class="ly" src="m-cubiertosR.webp" alt="" data-s="0.5" data-e="0.6" data-dx="0" data-dy="-14" style="left:60.55%;top:47.778%;width:21.75%"><img class="ly" src="m-servilletaL.webp" alt="" data-s="0.56" data-e="0.68" data-dx="0" data-dy="-70" style="left:25.0%;top:44.778%;width:7.95%"><img class="ly" src="m-servilletaR.webp" alt="" data-s="0.6" data-e="0.7" data-dx="0" data-dy="-70" style="left:67.45%;top:44.778%;width:8.0%"><img class="ly" src="m-copaL.webp" alt="" data-s="0.66" data-e="0.78" data-dx="0" data-dy="-16" style="left:33.85%;top:26.667%;width:7.05%"><img class="ly" src="m-copaR.webp" alt="" data-s="0.7" data-e="0.8" data-dx="0" data-dy="-16" style="left:76.35%;top:26.667%;width:7.0%"><img class="ly" src="m-centro.webp" alt="" data-s="0.76" data-e="0.9" data-dx="0" data-dy="12" style="left:41.45%;top:9.222%;width:18.05%"><img class="ly" src="m-luz.webp" alt="" data-s="0.88" data-e="1" data-dx="0" data-dy="0" style="left:11.05%;top:27.222%;width:77.9%"><img class="ly" src="m-llamas.webp" alt="" data-s="0.9" data-e="1" data-dx="0" data-dy="0" style="left:34.95%;top:14.667%;width:30.15%"><i class="gl2" id="gl2" style="left:79.85%;top:28.17%"></i></div></div>
+  <div class="setm" id="setm" role="img" aria-label="Mesa navideña que se va preparando: mantel, platos, cubiertos, servilletas, copas y velas"><div class="fr"><i class="ly sh" data-s="0" data-e="0.16" data-dx="0" data-dy="0"></i><img class="ly" src="m-mantel.webp" alt="" data-s="0" data-e="0.16" data-dx="0" data-dy="14" style="left:0.0%;top:27.0%;width:100.0%"><img class="ly" src="m-camino.webp" alt="" data-s="0.1" data-e="0.24" data-dx="0" data-dy="10" style="left:40.5%;top:26.889%;width:19.0%"><img class="ly" src="m-platoL.webp" alt="" data-s="0.24" data-e="0.38" data-dx="-70" data-dy="6" style="left:19.9%;top:46.333%;width:18.15%"><img class="ly" src="m-platoR.webp" alt="" data-s="0.34" data-e="0.48" data-dx="70" data-dy="6" style="left:62.4%;top:46.333%;width:18.15%"><img class="ly" src="m-cubiertosL.webp" alt="" data-s="0.46" data-e="0.58" data-dx="0" data-dy="-14" style="left:18.0%;top:47.778%;width:21.85%"><img class="ly" src="m-cubiertosR.webp" alt="" data-s="0.5" data-e="0.6" data-dx="0" data-dy="-14" style="left:60.55%;top:47.778%;width:21.75%"><img class="ly" src="m-servilletaL.webp" alt="" data-s="0.56" data-e="0.68" data-dx="0" data-dy="-70" style="left:25.0%;top:44.778%;width:7.95%"><img class="ly" src="m-servilletaR.webp" alt="" data-s="0.6" data-e="0.7" data-dx="0" data-dy="-70" style="left:67.45%;top:44.778%;width:8.0%"><img class="ly" src="m-copaL.webp" alt="" data-s="0.66" data-e="0.78" data-dx="0" data-dy="-16" style="left:33.85%;top:26.667%;width:7.05%"><img class="ly" src="m-copaR.webp" alt="" data-s="0.7" data-e="0.8" data-dx="0" data-dy="-16" style="left:76.35%;top:26.667%;width:7.0%"><img class="ly" src="m-centro.webp" alt="" data-s="0.76" data-e="0.9" data-dx="0" data-dy="12" style="left:41.45%;top:9.222%;width:18.05%"><img class="ly" src="m-luz.webp" alt="" data-s="0.88" data-e="1" data-dx="0" data-dy="0" style="left:11.05%;top:27.222%;width:77.9%"><img class="ly" src="m-llamas.webp" alt="" data-s="0.9" data-e="1" data-dx="0" data-dy="0" style="left:34.95%;top:14.667%;width:30.15%"><i class="gl2" id="gl2" style="left:79.85%;top:28.17%"></i></div></div>
   </div></div>
 </section>
 
@@ -641,8 +659,8 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
   <div class="mesa" id="mesa">
     <svg class="garland" id="garland" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
     <picture><source media="(max-width:700px)" srcset="mesa-movil.webp"><img src="mesa.webp" alt="Mesa navideña con dos puestos, velas y centro de mesa" width="2000" height="900" loading="lazy"></picture>
-    <i class="fl" style="--dx2:41.2%;--x:43.5%;--y:37%;--mx:10%;--my:27.3%"></i><i class="fl" style="--dx2:58.8%;--x:56.5%;--y:33.8%;--mx:33.6%;--my:23.6%"></i><i class="fl" style="--x:50%;--y:47.6%;--mx:21.8%;--my:39.5%"></i>
-    <i class="gl" style="--dx2:89%;--x:78.9%;--y:28.3%;--mx:74.3%;--my:17.3%"></i>
+    <i class="fl" style="--dx3:40.6%;--dy3:33.3%;--dx2:41.2%;--x:43.5%;--y:37%;--mx:10%;--my:27.3%"></i><i class="fl" style="--dx3:59.4%;--dy3:29.9%;--dx2:58.8%;--x:56.5%;--y:33.8%;--mx:33.6%;--my:23.6%"></i><i class="fl" style="--dy3:44.5%;--x:50%;--y:47.6%;--mx:21.8%;--my:39.5%"></i>
+    <i class="gl" style="--dx3:91.9%;--dy3:24.1%;--dx2:89%;--x:78.9%;--y:28.3%;--mx:74.3%;--my:17.3%"></i>
     <div class="gift" style="--x:1%;--w:21%;--mxg:-2%;--mw:30%;--i:0"><img src="regalo1-base.webp" alt=""><img class="tp" src="regalo1-tapa.webp" alt=""></div>
     <div class="gift dsk" style="--x:17%;--w:13%;--i:1"><img src="regalo4-base.webp" alt=""><img class="tp" src="regalo4-tapa.webp" alt=""></div>
     <div class="gift dsk" style="--x:68%;--w:14%;--i:2"><img src="regalo2-base.webp" alt=""><img class="tp" src="regalo2-tapa.webp" alt=""></div>
@@ -761,7 +779,7 @@ const lightTop=()=>{$$('#topg .bulb').sort((a,b)=>a.dataset.t-b.dataset.t).forEa
 /* ---- mesa que se monta bajo el calendario ---- */
 const setm=$('#setm'),setw=$('#setw'),lys=$$('#setm .ly').map(el=>({el,s:+el.dataset.s,e:+el.dataset.e,dx:+el.dataset.dx,dy:+el.dataset.dy}));let glDone=false;
 const ease=u=>1-Math.pow(1-u,3);
-function setTable(vh){const r=setm.getBoundingClientRect();const rw=setw.getBoundingClientRect();const t=reduce?1:cl((vh*.55-rw.top)/860);
+function setTable(vh){const r=setm.getBoundingClientRect();const rw=setw.getBoundingClientRect();const t=reduce?1:cl((vh*.3-rw.top)/(vh*.3+1260));
   for(const l of lys){const u=ease(cl((t-l.s)/(l.e-l.s)));l.el.style.opacity=u.toFixed(3);l.el.style.transform=u>=1?'none':`translate(${(l.dx*(1-u)).toFixed(2)}%,${(l.dy*(1-u)).toFixed(2)}%)`}
   if(t>.8&&!glDone){glDone=true;$('#gl2').classList.add('go')}}
 
