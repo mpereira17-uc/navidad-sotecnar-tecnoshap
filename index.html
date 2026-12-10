@@ -545,6 +545,22 @@ main{position:relative}
   .info .chips{gap:8px}.info .chip{padding:8px 14px 8px 22px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.setw{height:100svh;margin-bottom:0}.setw .sk{position:relative;height:100svh}}
+
+/* v11: guirnalda superior continua */
+.garl{position:absolute;left:0;top:0;width:100%;height:var(--gh,240px);z-index:5;pointer-events:none;overflow:hidden}
+.garl canvas,.garl .topg{position:absolute;left:0;top:0;width:100%;height:100%}
+.garl .topg{z-index:auto;overflow:visible}
+.garl .gb{filter:blur(.6px) brightness(.9)}
+.garl .gm{filter:drop-shadow(0 5px 5px #0007);animation:gsw 9s ease-in-out infinite;transform-origin:50% 0}
+.garl .gf{filter:drop-shadow(0 7px 6px #0008);animation:gsw 11s ease-in-out -4s infinite;transform-origin:50% 0}
+@keyframes gsw{50%{transform:translateY(1.5px) rotate(.08deg)}}
+.gorn i.o{position:absolute;top:0;transform-origin:50% 0;animation:swing1 3.2s ease-out both,idle 7s ease-in-out 3.2s infinite;filter:drop-shadow(0 6px 6px #0005)}
+.gorn i.o b{display:block;width:1.5px;margin:0 auto;background:linear-gradient(#e9d6a0,#b9944a)}
+.gorn i.o svg,.gorn i.o img{display:block;margin:0 auto}
+.gorn i.o img{margin-top:-3px}
+.gorn i.k{position:absolute;width:12px;height:8px;margin:-4px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#f6e6b8,#9c7a32);box-shadow:0 1px 2px #0006}
+@media(prefers-reduced-motion:reduce){.garl canvas,.gorn i.o{animation:none!important}}
+@media(min-width:701px){#portada{padding-top:170px}}
 </style>
 </head>
 <body class="locked">
@@ -580,16 +596,7 @@ main{position:relative}
 <section id="portada" class="hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="stars" data-stars aria-hidden="true"></div>
-  <img class="rama l back" src="rama.webp" alt="" aria-hidden="true" style="left:-20px;top:-40px;width:clamp(200px,38vw,420px)">
-  <img class="rama r back" src="rama.webp" alt="" aria-hidden="true" style="right:-20px;top:-46px;width:clamp(200px,38vw,420px)">
-  <img class="rama l mid" src="rama.webp" alt="" aria-hidden="true" style="left:22%;transform:rotate(4deg)">
-  <img class="rama r mid" src="rama.webp" alt="" aria-hidden="true" style="right:22%;transform:scaleX(-1) rotate(5deg)">
-  <svg class="topg" id="topg" aria-hidden="true"></svg>
-  <img class="rama l" src="rama.webp" alt="" aria-hidden="true" data-depth="-.12">
-  <img class="rama r" src="rama.webp" alt="" aria-hidden="true" data-depth="-.18">
-  <img class="pina" src="pina.webp" alt="" aria-hidden="true" style="left:clamp(120px,22vw,300px);top:clamp(40px,6vw,70px);rotate:-12deg">
-  <img class="pina" src="pina.webp" alt="" aria-hidden="true" style="right:clamp(110px,20vw,280px);top:clamp(36px,5vw,64px);rotate:14deg">
-  <div class="sph" style="left:50%;margin-left:-15px" data-sph="1,34,30"></div>
+  <div class="garl" id="garl" aria-hidden="true"><canvas class="gb"></canvas><canvas class="gm"></canvas><svg class="topg" id="topg"></svg><canvas class="gf"></canvas><div class="gorn" id="gorn"></div></div>
   <div class="fg" style="left:-50px;bottom:-30px;width:clamp(150px,26vw,300px);transform-origin:0 100%" data-depth=".22"><img src="rama.webp" alt="" style="transform:rotate(-150deg)"></div>
   <div class="wrap">
     <div class="paper rv" style="--fx:zoom;--d:.2s;--du:1s"><i class="shine" aria-hidden="true"></i>
@@ -811,15 +818,52 @@ const drawString=()=>{const s=$('#string'),h=s.clientHeight,w=s.clientWidth;let 
 drawString();addEventListener('resize',()=>{drawString();onScroll()});
 
 /* ---- guirnalda superior: cable que continúa la tira lateral ---- */
-const drawTop=()=>{const sv=$('#topg'),W2=sv.clientWidth,H2=sv.clientHeight,sag=Math.min(150,innerHeight*.15);
-  const sx=innerWidth<=600?7:16,sy=70;
-  const d=`M${sx} ${sy} C ${sx+40} ${sy-50}, ${W2*.12} ${-10}, ${W2*.22} ${sag*.55} S ${W2*.4} ${sag*.75}, ${W2*.5} ${sag*.45} S ${W2*.68} ${sag*.2}, ${W2*.78} ${sag*.6} S ${W2*.95} ${sag*.3}, ${W2+10} ${-10}`;
-  sv.setAttribute('viewBox',`0 0 ${W2} ${H2}`);
-  sv.innerHTML=`<defs><filter id="tbl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a24"/><stop offset=".5" stop-color="#f6e6b8"/><stop offset="1" stop-color="#9c7a32"/></linearGradient></defs><path id="tpath" d="${d}" fill="none" stroke="#24403d" stroke-width="2"/>`;
-  const pth=$('#tpath'),len=pth.getTotalLength(),n=Math.round(Math.max(12,Math.min(26,W2/60)));let g='';
-  for(let i=1;i<n;i++){const t=i/n,pt=pth.getPointAtLength(t*len),c=SC[i%5],dl=Math.abs(t-.5);
-    g+=`<g class="bulb" data-t="${dl.toFixed(3)}" style="--c:${c};--dl:${(-i*.7).toFixed(1)}s" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${((i%2?1:-1)*8).toFixed(0)})"><circle class="h" cy="14" r="16" fill="${c}" filter="url(#tbl)"/><rect x="-4" y="0" width="8" height="7" rx="1.5" fill="url(#cap)"/><ellipse class="gl" cy="15" rx="6" ry="9"/><ellipse cx="-2.2" cy="12" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`}
-  sv.insertAdjacentHTML('beforeend',g)};
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let garlW=0;
+const drawTop=()=>{const G=$('#garl'),W=document.documentElement.clientWidth;if(W===garlW)return;garlW=W;
+  const mob=W<=700,dpr=Math.min(2,devicePixelRatio||1),th=mob?40:64,top=mob?7:14,sag=mob?22:48,n=mob?2:Math.max(2,2*Math.round(W/940)),Hb=mob?132:210,pad=th;
+  G.style.setProperty('--gh',Hb+'px');
+  const seg=W/n,yc=x=>{const u=((x%seg)+seg)%seg/seg;return top+th*.42+sag*Math.pow(Math.sin(Math.PI*u),1.25)};
+  const ang=x=>Math.atan2(yc(x+2)-yc(x-2),4);
+  const layer=(cv,cfg)=>{cv.width=Math.round(W*dpr);cv.height=Math.round(Hb*dpr);const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.lineCap='round';
+    const r=mul(cfg.seed),bk=cfg.cols.map(()=>new Path2D()),stems=new Path2D(),tips=new Path2D();
+    for(let x=-pad;x<W+pad;x+=cfg.step*(.6+r()*.8)){
+      const a0=ang(x),side=r()<.5?-1:1,spread=cfg.spread*(r()*2-1);
+      const al=r()<cfg.along;let a=a0+(al?(r()<.5?0:Math.PI):side*Math.PI/2)+spread,len=th*cfg.len*(.55+r()*.6)*(!al&&side<0?.62:1);
+      let px=x+(r()-.5)*cfg.step,py=yc(x)+(r()-.5)*th*cfg.jit;stems.moveTo(px,py);
+      const bend=(r()-.5)*.5,nn=Math.max(5,Math.round(len/2.6)),seg2=len/nn,bi=Math.floor(r()*bk.length);
+      for(let k=1;k<=nn;k++){a+=bend/nn;const nx=px+Math.cos(a)*seg2,ny=py+Math.sin(a)*seg2;stems.lineTo(nx,ny);
+        const f=1-k/nn*.45,nl=th*cfg.nl*f*(.8+r()*.4),sp=.6+r()*.35,P=bk[(bi+(k>nn*.7?1:0))%bk.length];
+        for(const sgn of[-1,1]){const aa=a+sgn*sp;P.moveTo(nx,ny);P.lineTo(nx+Math.cos(aa)*nl,ny+Math.sin(aa)*nl*.85)}
+        px=nx;py=ny}
+      if(cfg.tip&&r()<cfg.tip){tips.moveTo(px,py);tips.lineTo(px+Math.cos(a)*th*.08,py+Math.sin(a)*th*.08)}}
+    c.lineWidth=cfg.sw;c.strokeStyle=cfg.stem;c.stroke(stems);
+    bk.forEach((P,i)=>{c.lineWidth=cfg.nw;c.strokeStyle=cfg.cols[i];c.stroke(P)});
+    if(cfg.tip){c.lineWidth=cfg.nw*1.6;c.strokeStyle='#d9fffb99';c.stroke(tips)}};
+  const S=mob?.75:1;
+  layer($('#garl .gb'),{seed:11,step:3.4*S,len:.55,nl:.2,jit:.55,spread:.5,along:.45,sw:1.6,nw:1.3,stem:'#052219',cols:['#06281f','#0a3528','#0e4334']});
+  layer($('#garl .gm'),{seed:29,step:3.8*S,len:.45,nl:.19,jit:.45,spread:.55,along:.5,sw:1.4,nw:1.25,stem:'#0a3427',cols:['#0f4a37','#155a44','#1c6b51','#13513d']});
+  layer($('#garl .gf'),{seed:47,step:10*S,len:.38,nl:.17,jit:.5,spread:.6,along:.35,sw:1.3,nw:1.2,stem:'#0f4a37',cols:['#1b6a50','#23795c','#2f8a69','#3f9a76'],tip:.35});
+  /* cable: sale del hilo lateral, sigue la curva y entra y sale del follaje */
+  const sv=$('#topg'),sx=mob?7:16,orbX=W-82;sv.setAttribute('viewBox',`0 0 ${W} ${Hb}`);
+  let d=`M${sx} 70 C${sx} 52 ${sx+6} ${yc(sx+30)+10} ${sx+30} ${yc(sx+30)+6}`;const cy=x=>yc(x)+th*.08+Math.sin(x/(mob?38:52))*th*.16;
+  for(let x=sx+42;x<=W+20;x+=10)d+=` L${x.toFixed(1)} ${cy(x).toFixed(1)}`;
+  sv.innerHTML=`<defs><filter id="tbl" x="-2" y="-2" width="5" height="5"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a24"/><stop offset=".5" stop-color="#f6e6b8"/><stop offset="1" stop-color="#9c7a32"/></linearGradient></defs><path id="tpath" d="${d}" fill="none" stroke="#1f3a36" stroke-width="2.2"/><path d="${d}" fill="none" stroke="#5f7d78" stroke-width=".6" opacity=".6"/>`;
+  const pth=$('#tpath'),len=pth.getTotalLength(),r=mul(5),gap=mob?30:44;let g='',L=gap*.6,i=0;
+  while(L<len-10){const pt=pth.getPointAtLength(L);if(pt.x>orbX&&pt.y<90){L+=gap;continue}
+    const c=SC[i%5],dl=Math.abs(pt.x/W-.5),rot=(r()-.5)*34;
+    g+=`<g class="bulb" data-t="${dl.toFixed(3)}" style="--c:${c};--dl:${(-i*.7).toFixed(1)}s" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${rot.toFixed(0)}) scale(${mob?.85:1})"><circle class="h" cy="14" r="16" fill="${c}" filter="url(#tbl)"/><rect x="-4" y="0" width="8" height="7" rx="1.5" fill="url(#cap)"/><ellipse class="gl" cy="15" rx="6" ry="9"/><ellipse cx="-2.2" cy="12" rx="1.6" ry="3" fill="#fff" opacity=".6"/></g>`;
+    L+=gap*(.75+r()*.5);i++}
+  sv.insertAdjacentHTML('beforeend',g);
+  /* adornos: esferas en lo bajo de cada curva y piñas en los puntos altos, atados al follaje */
+  const O=$('#gorn');let o='',k=0;const hang=(x,kind,l)=>{const y=yc(x)+th*.28;if(x>orbX-10||x<34)return;
+    o+=`<i class="k" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px"></i>`;
+    if(kind==='s'){const f=pal[[1,0,3,2][k%4]],id='gs'+k,sz=mob?22:30;o+=`<i class="o" style="left:${(x-sz/2).toFixed(0)}px;top:${y.toFixed(0)}px;width:${sz}px;animation-delay:${(k*.3).toFixed(1)}s,${(3.2+k*.9).toFixed(1)}s"><b style="height:${l}px"></b><svg width="${sz}" height="${sz+4}" viewBox="0 0 20 24"><rect x="7.5" y="0" width="5" height="4" rx="1" fill="#b9944a"/><defs><radialGradient id="${id}" cx=".35" cy=".35"><stop offset="0" stop-color="${f[0]}"/><stop offset=".55" stop-color="${f[1]}"/><stop offset="1" stop-color="${f[2]}"/></radialGradient></defs><circle cx="10" cy="14" r="9.5" fill="url(#${id})"/><g transform="translate(5 9) scale(.42)" style="color:#ffffffcc"><use href="#flake"/></g></svg></i>`}
+    else{const w=mob?18:26;o+=`<i class="o" style="left:${(x-w/2).toFixed(0)}px;top:${y.toFixed(0)}px;width:${w}px;animation-delay:${(k*.3).toFixed(1)}s,${(3.2+k*.9).toFixed(1)}s"><b style="height:${l}px"></b><img src="pina.webp" alt="" width="${w}" style="width:${w}px"></i>`}
+    k++};
+  for(let j=0;j<n;j++){const xb=seg*(j+.5);hang(xb+(j%2?-1:1)*seg*.06,'s',mob?10:14+(j%3)*8);
+    if(j>0){hang(seg*j-(mob?10:14),'p',mob?4:6);hang(seg*j+(mob?12:16),'p',mob?10:14)}}
+  O.innerHTML=o};
 drawTop();addEventListener('resize',drawTop);
 const lightTop=()=>{$$('#topg .bulb').sort((a,b)=>a.dataset.t-b.dataset.t).forEach((b,i)=>setTimeout(()=>b.classList.add('on'),reduce?0:300+i*110))};
 
