@@ -128,7 +128,16 @@ section{position:relative;overflow:clip}
 .msg .script{font-size:clamp(46px,11vw,76px)}
 .msg .lead{margin:0 auto}
 .msg .inv{font:600 clamp(16px,4vw,20px)/1.35 "Cormorant Garamond",serif;letter-spacing:.06em;color:var(--emer);margin-top:8px}
-.hint{position:absolute;bottom:22px;left:50%;translate:-50% 0;color:#9fe3dc;font-size:12px;letter-spacing:.2em;opacity:calc(1 - var(--p,0) * 8);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:5}
+.hint{position:absolute;bottom:max(28px,6svh);left:50%;translate:-50% 0;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:calc(1 - var(--p,0) * 7);pointer-events:none;text-align:center;width:max-content;max-width:88vw}
+.hint .pill{display:flex;align-items:center;gap:12px;padding:12px 20px 12px 14px;border-radius:999px;background:#fffdf7;color:#0b3d40;box-shadow:0 10px 26px #0007,inset 0 0 0 1.5px #f0dca6;font:600 clamp(13px,3.6vw,16px)/1.25 Montserrat,sans-serif;animation:hintIn .8s cubic-bezier(.2,.75,.2,1) .4s both}
+.hint .pill b{display:block;font-size:.72em;letter-spacing:.22em;color:#13918d;font-weight:700}
+.hint .mouse{flex:none;width:26px;height:40px;border:2.5px solid #13918d;border-radius:14px;position:relative}
+.hint .mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#c8a24f;animation:wheel 1.6s ease-in-out infinite}
+.hint .chev{display:flex;flex-direction:column;color:#f0dca6;line-height:0}
+.hint .chev svg{animation:chev 1.6s ease-in-out infinite}.hint .chev svg+svg{animation-delay:.2s;margin-top:-8px}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@keyframes chev{0%,100%{opacity:.25;transform:translateY(-3px)}50%{opacity:1;transform:translateY(3px)}}
+@keyframes hintIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @media(min-width:900px){
   .stick{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:70px 6vw 40px;gap:4vw}
   .stage{justify-self:end;max-height:82svh}
@@ -283,7 +292,7 @@ footer{position:relative;z-index:3;text-align:center;color:#9fbfbc;font-size:12p
         <p class="inv">Empleados de Sotecnar y Tecnoshap S.A.S.</p>
       </div>
     </div>
-    <div class="hint" aria-hidden="true">DESLIZA<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="hint" role="note"><div class="pill"><span class="mouse" aria-hidden="true"></span><span><b>SIGUE BAJANDO</b>Desliza hacia abajo y mira<br>cómo se enciende el árbol</span></div><div class="chev" aria-hidden="true"><svg width="26" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg><svg width="26" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></div></div>
   </div>
 </section>
 
